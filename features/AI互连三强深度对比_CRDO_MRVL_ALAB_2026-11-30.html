@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI互连三强深度对比：CRDO · MRVL · ALAB｜2026-11-30</title>
+<style>
+:root{
+  --bg:#F6F3EC; --bg2:#EFEBE3; --card:#FFFCF7; --ink:#1B2430; --muted:#5B6570;
+  --line:#E2DCD1; --line2:#D0C8BA; --crdo:#0E7A6B; --crdo-s:#D7EFEA;
+  --mrvl:#2A4A7A; --mrvl-s:#D9E3F0; --alab:#B86A22; --alab-s:#F6E6D0;
+  --good:#1B7A4A; --bad:#A33A3A; --hold:#8A6A28; --gold:#C4A35A;
+  --shadow:0 10px 30px rgba(27,36,48,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Han Sans SC","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Heiti SC",sans-serif;
+  line-height:1.65;font-size:16px}
+a{color:var(--mrvl)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.94);
+  backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1180px;margin:0 auto;padding:12px 28px 8px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:.04em;font-size:14px}
+.brand small{display:block;font-weight:500;color:var(--muted);letter-spacing:0;font-size:11px;margin-top:1px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:12px;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:34px;line-height:1.25;margin:8px 0 10px;font-weight:750}
+h2{font-size:24px;margin:56px 0 14px;padding-top:12px;border-top:1px solid var(--line);font-weight:720}
+h3{font-size:17px;margin:22px 0 8px;font-weight:700}
+.lead{font-size:17px;color:#2c3540;max-width:920px}
+.muted{color:var(--muted)}
+.fine{font-size:12px;color:var(--muted);line-height:1.55}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.kpi .ticker{font-weight:800;letter-spacing:.06em;font-size:13px}
+.kpi .price{font-size:28px;font-weight:750;margin:6px 0 2px}
+.kpi .meta{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.badge.buy{background:#E3F5EA;color:var(--good)}
+.badge.hold{background:#F7EFD6;color:var(--hold)}
+.badge.crdo{background:var(--crdo-s);color:var(--crdo)}
+.badge.mrvl{background:var(--mrvl-s);color:var(--mrvl)}
+.badge.alab{background:var(--alab-s);color:var(--alab)}
+.rank{display:flex;align-items:stretch;gap:12px;margin:22px 0}
+.rank .step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.rank .n{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.rank .name{font-size:22px;font-weight:800;margin:2px 0}
+.rank .score{font-size:28px;font-weight:750}
+.callout{background:linear-gradient(180deg,#fff, #F3EEE4);border-left:4px solid var(--gold);padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#EFE8DC;font-weight:700;font-size:12px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.crdo-row td:first-child{box-shadow:inset 3px 0 0 var(--crdo)}
+tr.mrvl-row td:first-child{box-shadow:inset 3px 0 0 var(--mrvl)}
+tr.alab-row td:first-child{box-shadow:inset 3px 0 0 var(--alab)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:7px 0}
+.bar-track{height:10px;background:#E9E3D8;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px}
+.tabs{display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;color:var(--muted)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.timeline{border-left:2px solid var(--line2);margin:12px 0 8px 8px;padding-left:20px}
+.event{position:relative;margin:0 0 16px}
+.event:before{content:"";position:absolute;left:-27px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}
+.moat{width:100%;font-size:13px}
+.moat td.s{text-align:center;font-weight:700}
+.src details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0}
+.src summary{cursor:pointer;font-weight:700}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+svg text{font-family:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+@media (max-width:900px){
+  .grid3,.grid2,.rank{grid-template-columns:1fr;display:grid}
+  .rank{display:grid}
+  h1{font-size:26px}
+  nav{display:flex;flex-wrap:wrap;gap:6px}
+  nav a{margin-left:0}
+  .wrap,.top-inner{padding-left:16px;padding-right:16px}
+  table{font-size:12px}
+}
+
+.pane{display:none}
+.pane.on{display:block}
+@media print{
+  header.top{position:static}
+  nav,.tabs{display:none}
+  .pane,.pane.on{display:block !important}
+  body{background:#fff;font-size:12px}
+  .card{box-shadow:none}
+  h2{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">AI 互连三强深度对比<small>可下载独立 HTML · 估值日 2026-11-30 · 价格截至 2026-11-27 官方收盘</small></div>
+    <nav id="nav">
+      <a href="#summary">摘要</a>
+      <a href="#logic">评估逻辑</a>
+      <a href="#valuation">估值</a>
+      <a href="#fundamentals">基本面</a>
+      <a href="#sentiment">资金情绪</a>
+      <a href="#events">重大事件</a>
+      <a href="#moat">护城河</a>
+      <a href="#sources">来源</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+
+<section id="summary">
+  <p class="kicker">EXECUTIVE SUMMARY · 执行摘要</p>
+  <h1>偏好排序：CRDO &gt; MRVL &gt; ALAB</h1>
+  <p class="lead">在 2026 年 11 月 27 日官方收盘价上，三家都已较年内高点回撤约 57–63%。我们仍把 <strong>Credo（CRDO）</strong> 排在第一：不是因为它的上涨空间数字最大，而是因为 <strong>DCF 与同业估值收在同一带</strong>、倍数最低、且没有 18–24 个月的百亿美元并购悬置。Marvell（MRVL）独立口径官方目标价空间略高（+57% vs CRDO 的 +47%），但 $325 的 DCF 与 $116 的同业几乎是两个故事，叠加 LITE 1,150 亿美元全股票交易。Astera Labs（ALAB）执行最好、成长最快，但官方目标价 $210 相对现价 $206.84 几乎没有安全边际，NTM P/E 仍是三家最高。</p>
+
+  <div class="rank">
+    <div class="step" style="border-top:4px solid var(--crdo)">
+      <div class="n">第一名</div>
+      <div class="name" style="color:var(--crdo)">CRDO</div>
+      <div class="score">8.02</div>
+      <div class="muted">加权分 / 10</div>
+      <p style="margin:8px 0 0;font-size:14px">目标价 <strong>$170</strong> <span class="badge buy">买入 +47.1%</span><br>现价 $115.57 · NTM P/E 13.9x</p>
+    </div>
+    <div class="step" style="border-top:4px solid var(--mrvl)">
+      <div class="n">第二名</div>
+      <div class="name" style="color:var(--mrvl)">MRVL</div>
+      <div class="score">6.77</div>
+      <div class="muted">加权分 / 10 · 独立口径</div>
+      <p style="margin:8px 0 0;font-size:14px">目标价 <strong>$221</strong> <span class="badge buy">买入 +57.3%</span><br>现价 $140.54 · NTM P/E 20.5x</p>
+    </div>
+    <div class="step" style="border-top:4px solid var(--alab)">
+      <div class="n">第三名</div>
+      <div class="name" style="color:var(--alab)">ALAB</div>
+      <div class="score">6.37</div>
+      <div class="muted">加权分 / 10 · 未重跑完整 DCF</div>
+      <p style="margin:8px 0 0;font-size:14px">目标价 <strong>$210</strong> <span class="badge hold">中性 +1.5%</span><br>现价 $206.84 · NTM P/E 29.5x</p>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:8px">
+    <div class="card kpi">
+      <span class="badge crdo">CRDO</span>
+      <div class="price">$115.57</div>
+      <div class="meta">2026-11-27 收盘 · 市值 $217 亿<br>官方目标价 $170（本次 11-30 重跑）<br>较 52 周高点 $308.67 <strong>−62.6%</strong></div>
+    </div>
+    <div class="card kpi">
+      <span class="badge mrvl">MRVL</span>
+      <div class="price">$140.54</div>
+      <div class="meta">2026-11-27 收盘 · 市值 $1,265 亿<br>独立目标价 $221（本次 11-30 重跑）<br>合并备考 $271–$277 · 较 52 周高点 $329.88 <strong>−57.4%</strong></div>
+    </div>
+    <div class="card kpi">
+      <span class="badge alab">ALAB</span>
+      <div class="price">$206.84</div>
+      <div class="meta">2026-11-27 收盘 · 市值 $362 亿<br>沿用 11-19 官方目标价 $210（价格已更新，模型未重跑）<br>较 52 周高点 $499.48 <strong>−58.6%</strong></div>
+    </div>
+  </div>
+
+  <h3>五维加权记分卡</h3>
+  <p class="fine">权重事先确定，分数为研究判断、锚定于下文引用的事实，不是客观物理量。满分 10 分。加权：基本面 22% + 护城河 22% + 估值一致性 26% + 事件清晰度 15% + 资金情绪 15%。</p>
+  <div class="grid2">
+    <div class="card" id="scorebars">
+      <!-- bars filled by inline SVG below -->
+      <svg viewBox="0 0 560 250" width="100%" height="250" role="img" aria-label="五维得分条形对比">
+        <text x="0" y="16" font-size="12" fill="#5B6570">维度得分（10 分制）</text>
+        <!-- rows y=40,80,120,160,200 -->
+        <g font-size="11" fill="#1B2430">
+          <text x="0" y="48">基本面与成长 22%</text>
+          <text x="0" y="88">护城河与顺风 22%</text>
+          <text x="0" y="128">估值一致性 26%</text>
+          <text x="0" y="168">事件与路径 15%</text>
+          <text x="0" y="208">资金情绪与赔率 15%</text>
+        </g>
+        <!-- track starts x=160 width=320 for score 10 -->
+        <g fill="#E9E3D8">
+          <rect x="160" y="38" width="320" height="8" rx="4"/>
+          <rect x="160" y="78" width="320" height="8" rx="4"/>
+          <rect x="160" y="118" width="320" height="8" rx="4"/>
+          <rect x="160" y="158" width="320" height="8" rx="4"/>
+          <rect x="160" y="198" width="320" height="8" rx="4"/>
+        </g>
+        <!-- CRDO scores 8.5 8.0 8.5 7.0 7.5  -- offset -6 for 3 bars -->
+        <g>
+          <rect x="160" y="34" width="272" height="6" rx="3" fill="#0E7A6B"/>
+          <rect x="160" y="74" width="256" height="6" rx="3" fill="#0E7A6B"/>
+          <rect x="160" y="114" width="272" height="6" rx="3" fill="#0E7A6B"/>
+          <rect x="160" y="154" width="224" height="6" rx="3" fill="#0E7A6B"/>
+          <rect x="160" y="194" width="240" height="6" rx="3" fill="#0E7A6B"/>
+        </g>
+        <g>
+          <rect x="160" y="41" width="256" height="6" rx="3" fill="#2A4A7A"/>
+          <rect x="160" y="81" width="240" height="6" rx="3" fill="#2A4A7A"/>
+          <rect x="160" y="121" width="192" height="6" rx="3" fill="#2A4A7A"/>
+          <rect x="160" y="161" width="176" height="6" rx="3" fill="#2A4A7A"/>
+          <rect x="160" y="201" width="208" height="6" rx="3" fill="#2A4A7A"/>
+        </g>
+        <g>
+          <rect x="160" y="48" width="256" height="5" rx="2.5" fill="#B86A22"/>
+          <rect x="160" y="88" width="208" height="5" rx="2.5" fill="#B86A22"/>
+          <rect x="160" y="128" width="160" height="5" rx="2.5" fill="#B86A22"/>
+          <rect x="160" y="168" width="192" height="5" rx="2.5" fill="#B86A22"/>
+          <rect x="160" y="208" width="208" height="5" rx="2.5" fill="#B86A22"/>
+        </g>
+        <g font-size="9" fill="#5B6570">
+          <text x="160" y="30">0</text><text x="464" y="30">10</text>
+        </g>
+        <g font-size="11">
+          <rect x="160" y="230" width="10" height="10" rx="2" fill="#0E7A6B"/><text x="174" y="239" fill="#1B2430">CRDO</text>
+          <rect x="230" y="230" width="10" height="10" rx="2" fill="#2A4A7A"/><text x="244" y="239" fill="#1B2430">MRVL</text>
+          <rect x="300" y="230" width="10" height="10" rx="2" fill="#B86A22"/><text x="314" y="239" fill="#1B2430">ALAB</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <svg viewBox="-110 -110 220 260" width="100%" height="280" role="img" aria-label="五维雷达图">
+        <!-- radar -->
+        <g fill="none" stroke="#D0C8BA" stroke-width="0.8">
+          <polygon points="0,-80 76.1,-24.7 47.0,64.7 -47.0,64.7 -76.1,-24.7"/>
+          <polygon points="0,-56 53.3,-17.3 32.9,45.3 -32.9,45.3 -53.3,-17.3"/>
+          <polygon points="0,-32 30.4,-9.9 18.8,25.9 -18.8,25.9 -30.4,-9.9"/>
+        </g>
+        <!-- axes -->
+        <g stroke="#C8C0B2" stroke-width="0.7">
+          <line x1="0" y1="0" x2="0" y2="-80"/>
+          <line x1="0" y1="0" x2="76.1" y2="-24.7"/>
+          <line x1="0" y1="0" x2="47.0" y2="64.7"/>
+          <line x1="0" y1="0" x2="-47.0" y2="64.7"/>
+          <line x1="0" y1="0" x2="-76.1" y2="-24.7"/>
+        </g>
+        <!-- ALAB 8.0 6.5 5.0 6.0 6.5  order: fund, moat, val, event, sent starting at top going clockwise -->
+        <!-- points: score/10 * 80 at angles -90, -18, 54, 126, 198 deg -->
+        <polygon points="0,-64.0 49.5,-16.1 23.5,32.4 -28.2,38.8 -49.5,-16.1" fill="rgba(184,106,34,.22)" stroke="#B86A22" stroke-width="1.6"/>
+        <!-- MRVL 8.0 7.5 6.0 5.5 6.5 -->
+        <polygon points="0,-64.0 57.1,-18.5 28.2,38.8 -25.9,35.6 -49.5,-16.1" fill="rgba(42,74,122,.20)" stroke="#2A4A7A" stroke-width="1.6"/>
+        <!-- CRDO 8.5 8.0 8.5 7.0 7.5 -->
+        <polygon points="0,-68.0 60.9,-19.8 40.0,55.0 -32.9,45.3 -57.1,-18.5" fill="rgba(14,122,107,.22)" stroke="#0E7A6B" stroke-width="1.8"/>
+        <g font-size="8.5" fill="#1B2430" text-anchor="middle">
+          <text x="0" y="-90">基本面</text>
+          <text x="92" y="-26">护城河</text>
+          <text x="58" y="82">估值</text>
+          <text x="-58" y="82">事件</text>
+          <text x="-92" y="-26">情绪</text>
+        </g>
+        <g font-size="10" transform="translate(-70,108)">
+          <rect x="0" y="0" width="8" height="8" fill="#0E7A6B"/><text x="12" y="8">CRDO 8.02</text>
+          <rect x="80" y="0" width="8" height="8" fill="#2A4A7A"/><text x="92" y="8">MRVL 6.77</text>
+          <rect x="0" y="16" width="8" height="8" fill="#B86A22"/><text x="12" y="24">ALAB 6.37</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p class="note">价格：Yahoo / StockAnalysis 2026-11-27 官方收盘（感恩节提前收盘，美东 13:00）。CRDO、MRVL 目标价来自 2026-11-30 按 Claude Code financial skills 重跑的模型；ALAB 目标价沿用 2026-11-19 首次覆盖 $210，仅把现价更新到 11-27，<strong>未重跑完整 DCF</strong>。12 月 1 日 CRDO、MRVL 财报尚未公布。</p>
+</section>
+
+<section id="logic">
+  <h2>评估逻辑：为什么是 CRDO &gt; MRVL &gt; ALAB</h2>
+  <p>排序不是“谁的 12 个月上涨空间数字更大”，而是五件事一起看：成长质量、护城河是否站在铜转光的顺风上、估值方法是否互相印证、重大事件会不会把路径搅乱、以及当前市场给出的赔率。权重故意把<strong>估值一致性</strong>设为最重（26%），因为这正是 CRDO 与 MRVL 分出高下的地方。</p>
+
+  <table>
+    <thead>
+      <tr><th>维度</th><th class="num">权重</th><th class="num">CRDO</th><th class="num">MRVL</th><th class="num">ALAB</th><th>打分依据（摘要）</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>基本面与成长质量</td><td class="num">22%</td>
+        <td class="num">8.5</td><td class="num">8.0</td><td class="num">8.0</td>
+        <td>三家都在高速放量。CRDO FY27 街预收入 +87%、非 GAAP 毛利率约 68%、经营利润率锚定 49%；客户前四约占 84%。MRVL 体量最大，FY31 街预 $763 亿，近端增速低于另外两家。ALAB 执行最强（Q3 +154%，Q4 指引超预期，非 GAAP 经营利润率 44.7%），但毛利率已从 76.4% 下到 72.4%，且客户 A 占 Q3 收入 53%。</td>
+      </tr>
+      <tr>
+        <td>护城河与结构性顺风</td><td class="num">22%</td>
+        <td class="num">8.0</td><td class="num">7.5</td><td class="num">6.5</td>
+        <td>CRDO 卡在 AEC / SerDes / DSP，并通过 DustPhotonics 握住光的期权，走在“铜转光”顺风上。MRVL 有定制芯片 + 互连的广度，LITE 交易是对光学的重注，但交割远、还可能引入客户与监管摩擦。ALAB 在铜的 scale-up（Scorpio / retimer / AEC）上领先，但这正是结构逆风：规模扩大后光互连与封闭 fabric（NVLink、Broadcom）是替代风险。</td>
+      </tr>
+      <tr>
+        <td>估值安全边际与方法一致性</td><td class="num">26%</td>
+        <td class="num">8.5</td><td class="num">6.0</td><td class="num">5.0</td>
+        <td>CRDO：DCF 混合 $192、同业 $159，收在官方目标价 $170 附近，NTM P/E 13.9x 为三家最低。MRVL：DCF $325 对同业 $116，官方 $221 只是 50/50 折中，NTM 20.5x。ALAB：方法内部一致（DCF $212 / 25x EPS $234 / 20x EBITDA $169，加权 $210），但相对现价只有 +1.5%，NTM 29.5x 仍最贵。卖方目标价 $339 与我方 $210 的裂口，是“质地没问题、价格已经反映好结局”。</td>
+      </tr>
+      <tr>
+        <td>重大事件与路径清晰度</td><td class="num">15%</td>
+        <td class="num">7.0</td><td class="num">5.5</td><td class="num">6.0</td>
+        <td>12 月 1 日 CRDO、MRVL 同时出财报，近端都有二元性。CRDO 没有百亿美元并购悬置。MRVL 叠加 LITE：交割预期 2028 年上半年、中国等地监管、固定 4.5 倍换股在独立价值上升时更摊薄，套利折价 18.6%。ALAB 已于 11 月 3 日发布财报，近端催化剂是 Scorpio X 第二家超大规模云厂的证据。</td>
+      </tr>
+      <tr>
+        <td>资金情绪与赔率</td><td class="num">15%</td>
+        <td class="num">7.5</td><td class="num">6.5</td><td class="num">6.5</td>
+        <td>三家都从高点腰斩式回撤。CRDO 近 1 个月 −33.5%、3 个月 −50.3%，空头 5.2% 且较 10 月中旬下降，Q3 机构持股净增 5.8%。MRVL 近 1 个月最弱（−44.2%），空头两周 +25% 至约 3.75%，机构 Q3 净减 4.3%。ALAB 空头比例三家最高（Yahoo 6.67%），机构 Q3 净减 2.5%，但近端跌幅小于 MRVL。</td>
+      </tr>
+      <tr>
+        <td><strong>加权总分</strong></td><td class="num">100%</td>
+        <td class="num"><strong>8.02</strong></td><td class="num"><strong>6.77</strong></td><td class="num"><strong>6.37</strong></td>
+        <td>CRDO = 0.22×8.5 + 0.22×8.0 + 0.26×8.5 + 0.15×7.0 + 0.15×7.5；MRVL = 0.22×8.0 + 0.22×7.5 + 0.26×6.0 + 0.15×5.5 + 0.15×6.5；ALAB = 0.22×8.0 + 0.22×6.5 + 0.26×5.0 + 0.15×6.0 + 0.15×6.5。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>关键悖论：为什么 MRVL 表面上 +57.3%、CRDO 只有 +47.1%，却仍把 CRDO 排在前面？</strong>
+    <p style="margin:8px 0 0">因为这两个“上涨空间”的质量不同。CRDO 的 $170 来自互相靠近的两根尺子：DCF 混合 $192，同业中位数 $159。MRVL 的 $221 是把 $325 的 DCF 和 $116 的同业各打五折——如果只看同业，现价 $140.54 已经高于中位数，隐含 −17%，是卖出区间；如果把 DCF 权重降到与 CRDO 相同的 35%，目标价大约 $189，空间仍为正，但不再比 CRDO 更有吸引力。再加上 LITE：按我们两边的 DCF，4.5 倍换股等于用价值 $325 的 MRVL 股票去换价值约 $163 的 LITE（$732÷4.5），合并备考约 $277，对独立 DCF 是摊薄；交易要到 2028 年上半年才交割，监管路径也不清晰。所以 MRVL 的“更大上涨空间”里，有很大一块是方法裂口和尚未交割的并购，而不是已经收紧的安全边际。</p>
+  </div>
+
+  <p><strong>ALAB 为什么是第三？</strong> 不是看空公司。11 月 19 日首次覆盖写得很清楚：执行力在 AI 基础设施公司中“首屈一指”，分歧在价格。现价从当时的 $216.75 只落到 $206.84，相对 $210 目标价变成 +1.5%，评级仍是中性。它的 NTM P/E 29.5x 仍显著高于 CRDO 13.9x、MRVL 20.5x；卖方目标价 $338.87 比我方高约 61%。结构上，Scorpio 已成为最大产品线（模型中 FY27E 约占 54%），这是铜的 scale-up 故事——行业报告把铜转光视为中期主线，ALAB 需要证明第二家超大规模云厂，也需要证明在光互连与封闭 fabric 兴起时份额不会被吃掉。买入区在首次覆盖里标在约 $170。</p>
+
+  <h3>排序翻转触发条件</h3>
+  <table>
+    <thead><tr><th>若要翻转…</th><th>需要同时看到的证据 / 价格</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>MRVL 升到 CRDO 之上</strong></td>
+        <td>12 月 1 日：CRDO 明显低于指引或下修 FY27，而 MRVL 兑现并稳住 FY28 / FY31 街预；以及下列至少一项：LITE 监管路径明显提前清晰（或交易破裂后独立业务被重估）、同业与 DCF 的裂口显著收窄（例如同业中枢回到 $180+ 或我们不得不大幅下调 DCF）、CRDO 在没有盈利上修的情况下迅速涨过 $170。</td>
+      </tr>
+      <tr>
+        <td><strong>ALAB 升到 MRVL 之上</strong></td>
+        <td>出现第二家超大规模云厂放量 Scorpio X 的硬证据；或股价回到约 $170 买入区（约 25x CY27E EPS），同时 LITE 监管恶化（例如中国审查拖延 / 交易溢价进一步走阔）。铜主导时间被证实显著长于市场假设，也可加分。</td>
+      </tr>
+      <tr>
+        <td><strong>ALAB 升到 CRDO 之上（门槛更高）</strong></td>
+        <td>ALAB 跌至或低于约 $170 且第二家客户被证实，同时 CRDO 估值折价消失或光学整合（DustPhotonics）明显低于预期。仅靠 ALAB 继续“执行好、卖方目标价高”不足以翻过 CRDO，因为那正是 11 月 19 日给出中性的理由。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="valuation">
+  <h2>估值深度对比</h2>
+  <p>CRDO 与 MRVL 的官方目标价来自 2026-11-30 按 <code>dcf-model</code> / <code>comps-analysis</code> 技能重跑的模型（WACC、FCFF、终值、同业倍数均为 Excel 公式，并经 LibreOffice 交叉核对）。ALAB 沿用 2026-11-19 首次覆盖的 $210，仅更新现价与 NTM 倍数；<strong>没有在 11 月 30 日重跑完整 DCF</strong>。MRVL 12 个月官方目标价是独立口径 $221；合并 LITE 备考 $271–$277 单独列出，因为交割预期在 2028 年上半年，落在 12 个月窗口之外。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Football Field：现价、DCF、同业、官方目标价、卖方目标价</h3>
+    <svg viewBox="0 0 1020 436" width="100%" height="436" role="img" aria-label="估值足球场对比图">
+      <rect x="0" y="0" width="1020" height="436" fill="#FFFCF7"/>
+      <text x="150" y="22" font-size="12" fill="#5B6570">美元/股（线性轴 $50–$450；ALAB 看多情景 $403、卖方高值被轴截在右侧）</text>
+<line x1="150" y1="50" x2="970" y2="50" stroke="#C8C0B2" stroke-width="1"/><line x1="150.0" y1="50" x2="150.0" y2="55" stroke="#C8C0B2"/><text x="150.0" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$50</text><line x1="252.5" y1="50" x2="252.5" y2="55" stroke="#C8C0B2"/><text x="252.5" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$100</text><line x1="355.0" y1="50" x2="355.0" y2="55" stroke="#C8C0B2"/><text x="355.0" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$150</text><line x1="457.5" y1="50" x2="457.5" y2="55" stroke="#C8C0B2"/><text x="457.5" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$200</text><line x1="560.0" y1="50" x2="560.0" y2="55" stroke="#C8C0B2"/><text x="560.0" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$250</text><line x1="662.5" y1="50" x2="662.5" y2="55" stroke="#C8C0B2"/><text x="662.5" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$300</text><line x1="765.0" y1="50" x2="765.0" y2="55" stroke="#C8C0B2"/><text x="765.0" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$350</text><line x1="867.5" y1="50" x2="867.5" y2="55" stroke="#C8C0B2"/><text x="867.5" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$400</text><line x1="970.0" y1="50" x2="970.0" y2="55" stroke="#C8C0B2"/><text x="970.0" y="42" font-size="10" text-anchor="middle" fill="#5B6570">$450</text><text x="8" y="108" font-size="14" font-weight="700" fill="#0E7A6B">CRDO</text><text x="8" y="124" font-size="10" fill="#5B6570">官方 $170</text><rect x="279.1" y="96" width="276.8" height="14" rx="6" fill="#0E7A6B" fill-opacity="0.18" stroke="#0E7A6B" stroke-width="1"/><rect x="342.7" y="99" width="92.2" height="8" rx="6" fill="#0E7A6B" fill-opacity="0.55" stroke="#0E7A6B" stroke-width="1"/><line x1="284.4" y1="88" x2="284.4" y2="112" stroke="#1B2430" stroke-width="2"/><circle cx="284.4" cy="100" r="4.5" fill="#1B2430"/><rect x="390.5" y="92" width="11" height="16" rx="2" fill="#0E7A6B" stroke="#fff" stroke-width="1"/><polygon points="599.1,90 606.1,100 599.1,110 592.1,100" fill="#C4A35A" stroke="#8A6A28" stroke-width="0.8"/><circle cx="441.1" cy="100" r="5" fill="none" stroke="#0E7A6B" stroke-width="2"/><text x="284.4" y="88" font-size="9" text-anchor="middle" fill="#1B2430">现价 $116</text><text x="396.0" y="132" font-size="9" text-anchor="middle" fill="#0E7A6B">目标 $170</text><text x="441.1" y="88" font-size="9" text-anchor="start" fill="#0E7A6B">DCF $192</text><text x="599.1" y="88" font-size="9" text-anchor="middle" fill="#8A6A28">卖方 $269</text><text x="8" y="193" font-size="14" font-weight="700" fill="#2A4A7A">MRVL 独立</text><text x="8" y="209" font-size="10" fill="#5B6570">官方 $221</text><rect x="320.1" y="181" width="561.7" height="14" rx="6" fill="#2A4A7A" fill-opacity="0.16" stroke="#2A4A7A" stroke-width="1"/><rect x="266.9" y="184" width="71.8" height="8" rx="6" fill="#2A4A7A" fill-opacity="0.55" stroke="#2A4A7A" stroke-width="1"/><line x1="335.6" y1="173" x2="335.6" y2="197" stroke="#1B2430" stroke-width="2"/><circle cx="335.6" cy="185" r="4.5" fill="#1B2430"/><rect x="495.1" y="177" width="11" height="16" rx="2" fill="#2A4A7A" stroke="#fff" stroke-width="1"/><polygon points="647.3,175 654.3,185 647.3,195 640.3,185" fill="#C4A35A" stroke="#8A6A28" stroke-width="0.8"/><circle cx="713.5" cy="185" r="5" fill="none" stroke="#2A4A7A" stroke-width="2"/><circle cx="286.0" cy="185" r="5" fill="none" stroke="#2A4A7A" stroke-width="2"/><text x="335.6" y="173" font-size="9" text-anchor="start" fill="#1B2430">现价 $141</text><text x="500.6" y="217" font-size="9" text-anchor="middle" fill="#2A4A7A">目标 $221</text><text x="713.8" y="173" font-size="9" text-anchor="middle" fill="#2A4A7A">DCF $325</text><text x="285.3" y="217" font-size="9" text-anchor="end" fill="#2A4A7A">同业 $116</text><text x="647.3" y="173" font-size="9" text-anchor="start" fill="#8A6A28"> 卖方 $293</text><text x="8" y="278" font-size="13" font-weight="700" fill="#2A4A7A">MRVL+LITE</text><text x="8" y="294" font-size="10" fill="#5B6570">备考，非官方</text><rect x="603.0" y="266" width="16.4" height="12" rx="6" fill="#2A4A7A" fill-opacity="0.7" stroke="#2A4A7A" stroke-width="1"/><line x1="335.6" y1="258" x2="335.6" y2="282" stroke="#1B2430" stroke-width="2"/><circle cx="335.6" cy="270" r="4.5" fill="#1B2430"/><rect x="609.9" y="262" width="11" height="16" rx="2" fill="#2A4A7A" stroke="#fff" stroke-width="1"/><text x="335.6" y="258" font-size="9" text-anchor="start" fill="#1B2430">现价 $141</text><text x="615.4" y="300" font-size="9" text-anchor="middle" fill="#2A4A7A">含协同 $277（无协同 $271）</text><text x="8" y="363" font-size="14" font-weight="700" fill="#B86A22">ALAB</text><text x="8" y="379" font-size="10" fill="#5B6570">沿用 $210</text><rect x="195.1" y="351" width="678.5" height="14" rx="6" fill="#B86A22" fill-opacity="0.12" stroke="#B86A22" stroke-width="1"/><rect x="393.9" y="354" width="133.3" height="8" rx="6" fill="#B86A22" fill-opacity="0.55" stroke="#B86A22" stroke-width="1"/><line x1="471.5" y1="343" x2="471.5" y2="367" stroke="#1B2430" stroke-width="2"/><circle cx="471.5" cy="355" r="4.5" fill="#1B2430"/><rect x="472.5" y="347" width="11" height="16" rx="2" fill="#B86A22" stroke="#fff" stroke-width="1"/><polygon points="742.2,345 749.2,355 742.2,365 735.2,355" fill="#C4A35A" stroke="#8A6A28" stroke-width="0.8"/><circle cx="482.1" cy="355" r="5" fill="none" stroke="#B86A22" stroke-width="2"/><text x="471.5" y="343" font-size="9" text-anchor="end" fill="#1B2430">现价 $207 </text><text x="496.0" y="385" font-size="9" text-anchor="middle" fill="#B86A22">目标 $210</text><text x="742.2" y="343" font-size="9" text-anchor="middle" fill="#8A6A28">卖方 $339</text><text x="195.1" y="385" font-size="9" text-anchor="middle" fill="#B86A22">情景 $72–$403</text>
+  <g font-size="10" fill="#1B2430">
+    <line x1="150" y1="404" x2="150" y2="422" stroke="#1B2430" stroke-width="2"/><circle cx="150" cy="413" r="3.5" fill="#1B2430"/>
+    <text x="160" y="417">现价</text>
+    <rect x="210" y="405" width="11" height="14" rx="2" fill="#1B2430"/>
+    <text x="226" y="417">官方 / 备考目标价</text>
+    <circle cx="360" cy="412" r="5" fill="none" stroke="#1B2430" stroke-width="2"/>
+    <text x="370" y="417">DCF 混合中枢</text>
+    <polygon points="490,404 497,412 490,420 483,412" fill="#C4A35A" stroke="#8A6A28" stroke-width="0.8"/>
+    <text x="504" y="417">卖方一致目标价</text>
+    <rect x="640" y="407" width="22" height="8" rx="4" fill="#2A4A7A" fill-opacity=".25" stroke="#2A4A7A"/>
+    <text x="666" y="417">浅带 = DCF/情景区间；实心 = 同业或方法区间</text>
+  </g>
+</svg>
+<p class="note">CRDO 同业区间为 NTM P/E 的 25–75 分位（$144–$189）；DCF 浅带为 Bear/Bull 混合 $113–$248。MRVL 同业 $107–$142，DCF Bear/Bull $133–$407（极宽，这正是“方法裂口”的可视化）。备考行只有 SOTP：$271（无协同）至 $277（$10 亿协同下限），不是 12 个月官方目标价。ALAB 实心带为三种方法 $169–$234，浅带为情景 $72–$403；卖方 $338.87（StockAnalysis，25 位，页面曾于 11-19 核对、11-30 再取，低 $225 / 高 $465）。</p>
+  </div>
+
+  <h3>并排估值与财务对照</h3>
+  <p class="fine">除另注外，价格与市值、企业价值为 2026-11-27。NTM 倍数按 11-30 距各公司当前财年剩余月数加权（CRDO 还剩约 5 个月，MRVL 约 2 个月，ALAB 约 1 个月）。财年并不对齐：CRDO 约 4 月末、MRVL 约 1 月末、ALAB 日历年。</p>
+  <div style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>项目</th>
+        <th class="num">CRDO</th>
+        <th class="num">MRVL（独立）</th>
+        <th class="num">ALAB</th>
+        <th>来源 / 日期</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="crdo-row"><td>收盘价</td><td class="num">$115.57</td><td class="num">$140.54</td><td class="num">$206.84</td><td>Yahoo / StockAnalysis，2026-11-27 官方收盘</td></tr>
+      <tr><td>市值 / 企业价值</td><td class="num">$217 亿 / $210 亿</td><td class="num">$1,265 亿 / $1,278 亿</td><td class="num">$362 亿 / $348 亿</td><td>Yahoo 关键统计（与 11-27 收盘一致）</td></tr>
+      <tr><td>最近完整财年收入</td><td class="num">FY26A $13.35 亿</td><td class="num">FY26A $81.9 亿</td><td class="num">FY25A $8.53 亿</td><td>公司财报 / StockAnalysis</td></tr>
+      <tr><td>本年街预收入 / 增速</td><td class="num">FY27E $25.0 亿（+87%）</td><td class="num">FY27E $120.7 亿（+47%）</td><td class="num">CY26E $20.3 亿（+138%）</td><td>S&amp;P / StockAnalysis；ALAB 预测页最近核对 11-19</td></tr>
+      <tr><td>下年街预收入 / 增速</td><td class="num">FY28E $38.8 亿（+55%）</td><td class="num">FY28E $198.3 亿（+64%）</td><td class="num">CY27E $34.4 亿（+69%）</td><td>同上；MRVL FY29 $317.6 亿（Koyfin）、FY31 $762.5 亿（Tenet，样本较薄）</td></tr>
+      <tr><td>街预 EPS（近 / 远）</td><td class="num">$6.31 / $9.71</td><td class="num">$4.22 / $7.39</td><td class="num">$4.38 / $7.24</td><td>非 GAAP。ALAB 首次覆盖用的是 CY27 $7.10（11-05）</td></tr>
+      <tr><td>非 GAAP 经营利润率</td><td class="num">Q4 FY26 49.6%</td><td class="num">街预反推 FY27 37.9% / FY28 40.4%</td><td class="num">Q3 FY26 44.7%；FY27E 模型 44%</td><td>公司业绩 / 11-30 模型 / ALAB 11-19 报告</td></tr>
+      <tr><td>NTM EPS / P/E</td><td class="num">$8.29 / <strong>13.9x</strong></td><td class="num">$6.86 / <strong>20.5x</strong></td><td class="num">$7.00 / <strong>29.5x</strong></td><td>按剩余月数加权，用 11-27 收盘价计算</td></tr>
+      <tr><td>NTM EV/Rev</td><td class="num"><strong>6.35x</strong></td><td class="num"><strong>6.89x</strong></td><td class="num"><strong>10.47x</strong></td><td>EV 取 Yahoo；ALAB NTM 收入约 $33.2 亿</td></tr>
+      <tr><td>我方 12 个月目标价</td><td class="num"><strong>$170</strong>（$133–$209）</td><td class="num"><strong>$221</strong>（$120–$275）</td><td class="num"><strong>$210</strong>（情景 $72–$403）</td><td>CRDO/MRVL：11-30 重跑；ALAB：11-19 报告，现价已更新</td></tr>
+      <tr><td>隐含空间 / 评级</td><td class="num">+47.1% 买入</td><td class="num">+57.3% 买入</td><td class="num">+1.5% 中性</td><td>规则同 11-24 Bloom Energy：≥+15% 买入，−10% 至 +15% 中性</td></tr>
+      <tr><td>卖方一致目标价</td><td class="num">$269.05（20 位，Strong Buy）</td><td class="num">$292.58（43 位，Strong Buy）</td><td class="num">$338.87（25 位，Buy）</td><td>StockAnalysis；CRDO 11-20、MRVL 11-26、ALAB 目标价 11-30 再取（曾用 11-05 的 $344）</td></tr>
+      <tr><td>旧官方目标价</td><td class="num">$160（2026-07-27，当时 $264.56）</td><td class="num">$294（2026-10-07，当时 $287.01）</td><td class="num">$210（2026-11-19，当时 $216.75）</td><td>文件夹内正式报告。CRDO 9-02 点评已要求不要再用 $160</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">MRVL 合并备考（非本表“官方目标价”）：无协同 $271 / 含 $10 亿协同 $277 / 含 $15 亿 $279；交易破裂则回到独立 $221。LITE 现价 $514.63，对价隐含 $632.43，折价 18.6%。</p>
+</section>
+
+<section id="fundamentals">
+  <h2>基本面拆解</h2>
+  <p>三家都在卖“把加速器连起来”的芯片，但卡位并不相同。财年也不对齐：CRDO 约截至 4 月末，MRVL 约截至 1 月末，ALAB 是日历年（亦称 FY）。下图左侧用各自“最近完整财年 / 本年街预 / 下年街预”对比绝对收入，右侧用两年增速对比——<strong>不要把这三组年份读成同一个日历区间</strong>。</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="on" data-tab="fund-all">三家对照</button>
+    <button type="button" data-tab="fund-crdo">CRDO</button>
+    <button type="button" data-tab="fund-mrvl">MRVL</button>
+    <button type="button" data-tab="fund-alab">ALAB</button>
+  </div>
+
+  <div id="fund-all" class="pane on">
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-top:0">收入路径（十亿美元）</h3>
+        <svg viewBox="0 0 520 300" width="100%" height="300" role="img" aria-label="三家收入路径对比">
+          <rect width="520" height="300" fill="#FFFCF7"/>
+          <text x="16" y="22" font-size="12" fill="#5B6570">最近完整财年（实心）· 本年街预 · 下年街预</text>
+          <!-- y axis 0-20 -->
+          <line x1="56" y1="40" x2="56" y2="240" stroke="#C8C0B2"/>
+          <line x1="56" y1="240" x2="500" y2="240" stroke="#C8C0B2"/>
+<line x1="52" y1="240.0" x2="500" y2="240.0" stroke="#EFE8DC"/><text x="48" y="244.0" font-size="10" text-anchor="end" fill="#5B6570">0</text><line x1="52" y1="190.0" x2="500" y2="190.0" stroke="#EFE8DC"/><text x="48" y="194.0" font-size="10" text-anchor="end" fill="#5B6570">5</text><line x1="52" y1="140.0" x2="500" y2="140.0" stroke="#EFE8DC"/><text x="48" y="144.0" font-size="10" text-anchor="end" fill="#5B6570">10</text><line x1="52" y1="90.0" x2="500" y2="90.0" stroke="#EFE8DC"/><text x="48" y="94.0" font-size="10" text-anchor="end" fill="#5B6570">15</text><line x1="52" y1="40.0" x2="500" y2="40.0" stroke="#EFE8DC"/><text x="48" y="44.0" font-size="10" text-anchor="end" fill="#5B6570">20</text><rect x="90" y="226.7" width="28" height="13.4" rx="3" fill="#0E7A6B" fill-opacity="0.45"/><text x="104" y="220.7" font-size="10" text-anchor="middle" fill="#0E7A6B">$1.335</text><text x="104" y="256" font-size="9" text-anchor="middle" fill="#5B6570">FY26A</text><rect x="124" y="215.0" width="28" height="25.0" rx="3" fill="#0E7A6B" fill-opacity="0.7"/><text x="138" y="209.0" font-size="10" text-anchor="middle" fill="#0E7A6B">$2.50</text><text x="138" y="256" font-size="9" text-anchor="middle" fill="#5B6570">FY27E</text><rect x="158" y="201.2" width="28" height="38.8" rx="3" fill="#0E7A6B" fill-opacity="0.95"/><text x="172" y="195.2" font-size="10" text-anchor="middle" fill="#0E7A6B">$3.88</text><text x="172" y="256" font-size="9" text-anchor="middle" fill="#5B6570">FY28E</text><text x="138" y="278" font-size="13" font-weight="700" text-anchor="middle" fill="#0E7A6B">CRDO</text><rect x="230" y="158.1" width="28" height="81.9" rx="3" fill="#2A4A7A" fill-opacity="0.45"/><text x="244" y="152.1" font-size="10" text-anchor="middle" fill="#2A4A7A">$8.19</text><text x="244" y="256" font-size="9" text-anchor="middle" fill="#5B6570">FY26A</text><rect x="264" y="119.3" width="28" height="120.7" rx="3" fill="#2A4A7A" fill-opacity="0.7"/><text x="278" y="113.3" font-size="10" text-anchor="middle" fill="#2A4A7A">$12.07</text><text x="278" y="256" font-size="9" text-anchor="middle" fill="#5B6570">FY27E</text><rect x="298" y="41.7" width="28" height="198.3" rx="3" fill="#2A4A7A" fill-opacity="0.95"/><text x="312" y="35.7" font-size="10" text-anchor="middle" fill="#2A4A7A">$19.83</text><text x="312" y="256" font-size="9" text-anchor="middle" fill="#5B6570">FY28E</text><text x="278" y="278" font-size="13" font-weight="700" text-anchor="middle" fill="#2A4A7A">MRVL</text><rect x="370" y="231.5" width="28" height="8.5" rx="3" fill="#B86A22" fill-opacity="0.45"/><text x="384" y="225.5" font-size="10" text-anchor="middle" fill="#B86A22">$0.853</text><text x="384" y="256" font-size="9" text-anchor="middle" fill="#5B6570">FY25A</text><rect x="404" y="219.7" width="28" height="20.3" rx="3" fill="#B86A22" fill-opacity="0.7"/><text x="418" y="213.7" font-size="10" text-anchor="middle" fill="#B86A22">$2.03</text><text x="418" y="256" font-size="9" text-anchor="middle" fill="#5B6570">CY26E</text><rect x="438" y="205.6" width="28" height="34.4" rx="3" fill="#B86A22" fill-opacity="0.95"/><text x="452" y="199.6" font-size="10" text-anchor="middle" fill="#B86A22">$3.44</text><text x="452" y="256" font-size="9" text-anchor="middle" fill="#5B6570">CY27E</text><text x="418" y="278" font-size="13" font-weight="700" text-anchor="middle" fill="#B86A22">ALAB</text>
+        </svg>
+        <p class="note">CRDO FY26A $13.35 亿、FY27E $25.0 亿（+87%）、FY28E $38.8 亿（+55%）。MRVL FY26A $81.9 亿、FY27E $120.7 亿（+47%）、FY28E $198.3 亿（+64%）；更远端 FY29 $317.6 亿（Koyfin）、FY31 $762.5 亿（Tenet，样本较薄）。ALAB FY25A $8.525 亿、CY26E $20.3 亿（+138%）、CY27E $34.4 亿（+69%）。来源：11-30 估值备忘 / StockAnalysis S&amp;P；ALAB 历史收入来自 11-19 报告（10-K / 已报告数字）。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">两年街预增速与利润率锚</h3>
+        <svg viewBox="0 0 520 300" width="100%" height="300" role="img" aria-label="增速与利润率对比">
+          <rect width="520" height="300" fill="#FFFCF7"/>
+          <text x="16" y="20" font-size="11" fill="#5B6570">左：本年 / 下年收入增速（%）。右：毛利率与非 GAAP 经营利润率（最近锚）。</text>
+          <!-- left chart 0-150% x=50-250, y 40-230 -->
+          <text x="150" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#1B2430">收入增速</text>
+          <line x1="50" y1="230" x2="250" y2="230" stroke="#C8C0B2"/>
+          <line x1="50" y1="50" x2="50" y2="230" stroke="#C8C0B2"/>
+<line x1="50" y1="230.0" x2="250" y2="230.0" stroke="#EFE8DC"/><text x="46" y="234.0" font-size="9" text-anchor="end" fill="#5B6570">0%</text><line x1="50" y1="170.0" x2="250" y2="170.0" stroke="#EFE8DC"/><text x="46" y="174.0" font-size="9" text-anchor="end" fill="#5B6570">50%</text><line x1="50" y1="110.0" x2="250" y2="110.0" stroke="#EFE8DC"/><text x="46" y="114.0" font-size="9" text-anchor="end" fill="#5B6570">100%</text><line x1="50" y1="50.0" x2="250" y2="50.0" stroke="#EFE8DC"/><text x="46" y="54.0" font-size="9" text-anchor="end" fill="#5B6570">150%</text><rect x="70" y="125.6" width="16" height="104.4" rx="2" fill="#0E7A6B" fill-opacity=".55"/><rect x="88" y="164.0" width="16" height="66.0" rx="2" fill="#0E7A6B"/><text x="78" y="121.6" font-size="9" text-anchor="middle" fill="#0E7A6B">87%</text><text x="96" y="160.0" font-size="9" text-anchor="middle" fill="#0E7A6B">55%</text><text x="87" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#0E7A6B">CRDO</text><rect x="130" y="173.6" width="16" height="56.4" rx="2" fill="#2A4A7A" fill-opacity=".55"/><rect x="148" y="153.2" width="16" height="76.8" rx="2" fill="#2A4A7A"/><text x="138" y="169.6" font-size="9" text-anchor="middle" fill="#2A4A7A">47%</text><text x="156" y="149.2" font-size="9" text-anchor="middle" fill="#2A4A7A">64%</text><text x="147" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#2A4A7A">MRVL</text><rect x="190" y="64.4" width="16" height="165.6" rx="2" fill="#B86A22" fill-opacity=".55"/><rect x="208" y="147.2" width="16" height="82.8" rx="2" fill="#B86A22"/><text x="198" y="60.4" font-size="9" text-anchor="middle" fill="#B86A22">138%</text><text x="216" y="143.2" font-size="9" text-anchor="middle" fill="#B86A22">69%</text><text x="207" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#B86A22">ALAB</text><text x="150" y="268" font-size="9" text-anchor="middle" fill="#5B6570">浅=本年街预增速 · 深=下年街预增速</text>
+          <text x="400" y="38" font-size="11" font-weight="700" text-anchor="middle" fill="#1B2430">利润率锚</text>
+          <line x1="300" y1="230" x2="500" y2="230" stroke="#C8C0B2"/>
+          <line x1="300" y1="50" x2="300" y2="230" stroke="#C8C0B2"/>
+<line x1="300" y1="230.0" x2="500" y2="230.0" stroke="#EFE8DC"/><text x="296" y="234.0" font-size="9" text-anchor="end" fill="#5B6570">0%</text><line x1="300" y1="185.0" x2="500" y2="185.0" stroke="#EFE8DC"/><text x="296" y="189.0" font-size="9" text-anchor="end" fill="#5B6570">20%</text><line x1="300" y1="140.0" x2="500" y2="140.0" stroke="#EFE8DC"/><text x="296" y="144.0" font-size="9" text-anchor="end" fill="#5B6570">40%</text><line x1="300" y1="95.0" x2="500" y2="95.0" stroke="#EFE8DC"/><text x="296" y="99.0" font-size="9" text-anchor="end" fill="#5B6570">60%</text><line x1="300" y1="50.0" x2="500" y2="50.0" stroke="#EFE8DC"/><text x="296" y="54.0" font-size="9" text-anchor="end" fill="#5B6570">80%</text><rect x="320" y="76.3" width="16" height="153.7" rx="2" fill="#0E7A6B" fill-opacity=".45"/><rect x="338" y="118.4" width="16" height="111.6" rx="2" fill="#0E7A6B"/><text x="328" y="72.3" font-size="9" text-anchor="middle" fill="#0E7A6B">68.3</text><text x="346" y="114.4" font-size="9" text-anchor="middle" fill="#0E7A6B">49.6</text><text x="337" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#0E7A6B">CRDO</text><rect x="380" y="96.1" width="16" height="133.9" rx="2" fill="#2A4A7A" fill-opacity=".45"/><rect x="398" y="144.7" width="16" height="85.3" rx="2" fill="#2A4A7A"/><text x="388" y="92.1" font-size="9" text-anchor="middle" fill="#2A4A7A">59.5</text><text x="406" y="140.7" font-size="9" text-anchor="middle" fill="#2A4A7A">37.9</text><text x="397" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#2A4A7A">MRVL</text><rect x="440" y="67.1" width="16" height="162.9" rx="2" fill="#B86A22" fill-opacity=".45"/><rect x="458" y="129.4" width="16" height="100.6" rx="2" fill="#B86A22"/><text x="448" y="63.1" font-size="9" text-anchor="middle" fill="#B86A22">72.4</text><text x="466" y="125.4" font-size="9" text-anchor="middle" fill="#B86A22">44.7</text><text x="457" y="246" font-size="11" font-weight="700" text-anchor="middle" fill="#B86A22">ALAB</text><text x="400" y="268" font-size="9" text-anchor="middle" fill="#5B6570">浅=毛利率 · 深=非 GAAP 经营利润率</text>
+        </svg>
+        <p class="note">CRDO：Q4 FY26 非 GAAP 毛利率 68.3%、经营利润率 49.6%（11-30 备忘 / 7-27 一页纸、9-02 点评）。MRVL 毛利率用旧一页纸 FY26 的 59.5%（行业报告亦写“约 60%”）；经营利润率为街预 EPS 反推的 FY27 37.9%（11-30 备忘）。ALAB：Q3 FY26 毛利率 72.4%、经营利润率 44.7%（11-19 报告）。MRVL 毛利率锚早于现价重估，解读时请与另外两家的“最近季度”区分。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="fund-crdo" class="pane">
+    <div class="card">
+      <h3 style="margin-top:0"><span class="badge crdo">CRDO</span> Credo：AEC 龙头 + 光学第二引擎</h3>
+      <p>产品覆盖有源铜缆（AEC）、SerDes / DSP，以及通过收购 DustPhotonics 拿到的光学期权（ZeroFlap 光模块、硅光子、光学 DSP）。9 月 2 日财报点评写明：管理层把 FY2027 光学收入指引上调至超过 $6 亿，并称光学与 AEC 大约各贡献今年一半的绝对收入增量——这已经不是“纯铜缆”公司。</p>
+      <ul>
+        <li>增长：连续多季三位数同比（9-02 点评：当时已是连续第 7 个季度）；街预 FY27 收入 +87% 至 $25.0 亿，FY28 $38.8 亿。</li>
+        <li>利润率：Q4 FY26 非 GAAP 毛利率 68.3%、经营利润率 49.6%；Q1 FY27 毛利率 68.0%、非 GAAP EPS $1.20。</li>
+        <li>客户：AEC 已覆盖 5 家超大规模云厂，并在拓展 neo-cloud。Q1 FY27 前四大客户合计约 84%，管理层称短期结构难改（9-02 点评）。7 月报告中的分客户占比（33%/28%/13%/10%）在 9 月点评里仍标为待核实。</li>
+        <li>铜与光：站在铜转光的顺风上，但也面临 AEC 份额从约 86% 向约 75% 稀释（行业报告，ALAB / MRVL 进入）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="fund-mrvl" class="pane">
+    <div class="card">
+      <h3 style="margin-top:0"><span class="badge mrvl">MRVL</span> Marvell：定制芯片 + 互连平台，外加尚未交割的光学并购</h3>
+      <p>独立业务同时覆盖定制加速芯片与电/光互连（含光 DSP，以及此前的 Celestial AI）。体量远大于另外两家：FY26A 收入 $81.9 亿，街预 FY27 $120.7 亿、FY28 $198.3 亿，FY31 Tenet 街预 $762.5 亿。近端增速低于 CRDO / ALAB，但绝对增量最大。</p>
+      <ul>
+        <li>利润率：由一致预期 EPS 反推的非 GAAP 经营利润率 FY27 37.9%、FY28 40.4%、FY29 43.5%。毛利率参考投资者日 FY31 框架 56–59%，以及旧一页纸 FY26 的 59.5%。</li>
+        <li>客户与风险：自定义芯片客户集中；谷歌权证（11-30 备忘写明未按现价重算）；FY28 到 FY31 仍需约 50%+ 复合增长。Nvidia 于 2026 年 3 月 31 日对 Marvell 投资 $20 亿（行业报告）。</li>
+        <li>LITE：2026-11-01 签署最终协议，全股票 4.5 倍换股，交割预期 2028 年上半年，交割后约 67/33。这是对光学的重注，但不是已经装进 12 个月目标价的现金回收。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="fund-alab" class="pane">
+    <div class="card">
+      <h3 style="margin-top:0"><span class="badge alab">ALAB</span> Astera Labs：执行最好的铜 scale-up 平台，结构逆风也最明显</h3>
+      <p>11 月 19 日首次覆盖的核心判断仍然成立：平台化是真的，执行力在 AI 基础设施公司中“首屈一指”，分歧在价格。产品已从几乎单一的 Aries PCIe retimer（报告估算约占 FY23 收入 91%）扩展为 Aries、Taurus Ethernet AEC、Scorpio P/X、再加上 Leo 内存与 COSMOS 软件，并布局 Aries 7 光互连与 Orion 机架级参考设计。</p>
+      <ul>
+        <li>增长：Q3 FY26 收入 $5.849 亿，同比 +154%、环比 +49%；Q4 指引 $7.30–7.50 亿。Scorpio 在放量一年内成为最大产品线；模型中占比由 FY25 约 20% 升至 FY27E 约 54%。</li>
+        <li>利润率：非 GAAP 毛利率从 Q1 FY26 的 76.4% 降到 Q3 的 72.4%，Q4 指引约 72%，长期模型约 70%——switch 和模块替代更高毛利的 retimer。经营杠杆仍强：非 GAAP 经营利润率 Q3 为 44.7%；模型 FY27E 约 44%。</li>
+        <li>客户：直接客户 A 占 Q3 收入 53%、应收账款 58%；单一终端客户贡献 FY25 收入 70% 以上（10-K）。Amazon 2026 年认股权证按最高 $65 亿采购额分批归属，最多 326 万股、行权价 $142.82——利益绑定，议价权在客户。</li>
+        <li>铜与光：当前主故事是铜的 scale-up。行业报告把 2028 年后的铜转光视为对纯 retimer / AEC 敞口的远期利空；ALAB 有 aiXscale 与 Aries 7，但第二家超大规模云厂的硬证据仍未出现。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sentiment">
+  <h2>资金情绪与市场定位</h2>
+  <p>三家都已从年内高点大幅回撤，且都弱于同期标普 500。空头数据统一用 FINRA 结算日 <strong>2026-11-13</strong>；百分比因流通股本口径不同，各源不完全一致，下表先列空头股数，再标注百分比来源，不擅自取一个“官方”比例。</p>
+  <div style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>指标</th>
+        <th class="num">CRDO</th>
+        <th class="num">MRVL</th>
+        <th class="num">ALAB</th>
+        <th>来源 / 日期</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>11-27 收盘 / 52 周高点</td><td class="num">$115.57 / $308.67</td><td class="num">$140.54 / $329.88（6-18）</td><td class="num">$206.84 / $499.48</td><td>Yahoo / StockAnalysis；ALAB 52 周低点 $97.89</td></tr>
+      <tr><td>较高点回撤</td><td class="num">−62.6%</td><td class="num">−57.4%</td><td class="num">−58.6%</td><td>用官方高点与 11-27 收盘自行计算</td></tr>
+      <tr><td>50 日均线</td><td class="num">$163.82</td><td class="num">$213.01</td><td class="num">$279.97</td><td>Yahoo，与 11-27 价格页一同读取</td></tr>
+      <tr><td>近 1 个月 / 3 个月收益</td><td class="num">−33.5% / −50.3%</td><td class="num">−44.2% / −35.1%</td><td class="num">−30.4% / −28.5%</td><td>BusinessQuant，价格截至 11-27；同期 SPY −5.7% / −5.3%</td></tr>
+      <tr><td>近 6 个月 / 年初至今 / 近 1 年</td><td class="num">−51.0% / −19.7% / −29.5%</td><td class="num">−31.4% / +65.4% / +60.2%</td><td class="num">−39.7% / +24.3% / +34.1%</td><td>同上；SPY −3.7% / +6.8% / +7.2%。MRVL 近 1 个月最弱，但年初至今仍大涨——高点在 6 月。</td></tr>
+      <tr><td>空头股数（FINRA 11-13）</td><td class="num">880 万（Signal8：8,804,196）</td><td class="num">32,730,872</td><td class="num">891 万</td><td>Yahoo / Signal8 / ChartExchange。CRDO 10-15 为 967 万；MRVL 10-30 为 26,088,002（两周 +25.5%），10-15 Yahoo 为 2,459 万；ALAB 10-15 为 802 万</td></tr>
+      <tr><td>空头占流通股本 / 回补天数</td><td class="num">Yahoo 5.26%，比率 1；Signal8 5.15% / 1.03 天</td><td class="num">3.75%（32.73M ÷ Yahoo 流通股本 873.87M，与 ChartExchange 一致）；回补约 1.00–1.13 天。Yahoo 另印 4.36%，与同一页算术不符，不采用</td><td class="num">Yahoo 6.67%，比率 1.86；占已发行股本 5.10%。Lician 6.8% / 1.5 天（流通股本 1.319 亿）；StockAnalysis 5.66%</td><td>结算日 2026-11-13。ALAB 为空头比例三家最高，但因分母口径分裂，只并列引用</td></tr>
+      <tr><td>机构 / 内部人持股（Yahoo）</td><td class="num">78.31% / 9.15%</td><td class="num">80.87% / 0.53%</td><td class="num">74.36% / 10.13%</td><td>Yahoo 关键统计，与 11-27 价格页一同读取</td></tr>
+      <tr><td>13F 机构持股（Q3 2026）</td><td class="num">74.2%（季环比 +5.8%）</td><td class="num">74.1%（季环比 −4.3%）</td><td class="num">71.2%（季环比 −2.5%）</td><td>BusinessQuant，三家口径可比。与 Yahoo 实时统计不同，不可直接加减</td></tr>
+      <tr><td>卖方评级 / 一致目标价</td><td class="num">20 位，Strong Buy，$269.05</td><td class="num">43 位，Strong Buy，$292.58</td><td class="num">25 位，Buy，$338.87</td><td>StockAnalysis（CRDO 页面 11-20、MRVL 11-26、ALAB 11-30 再取）。ALAB 首次覆盖曾用 11-05 的 $344</td></tr>
+      <tr><td>我方目标价 vs 现价</td><td class="num">$170，+47.1%，买入</td><td class="num">$221，+57.3%，买入</td><td class="num">$210，+1.5%，中性</td><td>卖方目标价均高于我方；ALAB 裂口最大（约 +61%）</td></tr>
+      <tr><td>特殊仓位 / 套利</td><td class="num">—</td><td class="num">LITE 相对对价折价 18.6%（$514.63 vs 4.5×$140.54=$632.43）</td><td class="num">—</td><td>11-30 备忘，价格为 11-27 收盘。宣布时对价约 $1,132，现已回落约 44%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <strong>12 月 1 日盘前的位置。</strong> CRDO 与 MRVL 将在同一天公布财报（分别为美东 17:00 与 16:30），本稿截稿时两份业绩都尚未发布，不把未公布数字当成已发生。情绪上，CRDO 近三个月跌幅更深、空头较 10 月中旬下降、Q3 机构持股净增；MRVL 近一个月最弱、空头两周增加约四分之一、机构 Q3 净减，并叠加 18.6% 的并购套利折价。ALAB 已于 11 月 3 日左右发布 Q3，近端催化剂转向 Scorpio X 的第二家客户，而不是明天的电话会。
+  </div>
+</section>
+
+<section id="events">
+  <h2>重大事件与时间线</h2>
+  <div class="timeline">
+    <div class="event">
+      <strong>2026-11-01 / 11-02 · MRVL 签署收购 LITE 最终协议</strong>
+      <p>全股票，4.500 股 MRVL 换 1 股 LITE；宣布时对价约 $1,132/股（4.5×未受影响日 10-28 MRVL $251.65），企业价值约 $1,150 亿。交割后持股约 67% / 33%，协同“超过 $10 亿/年”成本，交割后首年对非 GAAP EPS 增厚。反向终止费据路透报道：$58 亿（MRVL 毁约）、$29 亿（LITE 毁约）、$32 亿（监管）。来源：2026-11-01 最终协议、2026-11-02 联合新闻稿、双方 8-K、路透；详见 11-30 MRVL 备忘。</p>
+    </div>
+    <div class="event">
+      <strong>2026-11-02 · LITE 发布 Q1 FY27</strong>
+      <p>收入 $12.626 亿；非 GAAP EPS $4.57、净利 $4.611 亿（隐含摊薄约 1.009 亿股）；非 GAAP 毛利率 53.2%、经营利润率 42.3%；现金加短投 $20 亿。Q2 指引收入 $15.75–16.25 亿，非 GAAP 经营利润率 45–46%，EPS $5.90–$6.20。来源：公司 2026-11-02 新闻稿，季度截至 2026-09-26。</p>
+    </div>
+    <div class="event">
+      <strong>约 2026-11-03 · ALAB 发布 Q3 FY26（已公布）</strong>
+      <p>收入 $5.849 亿，同比 +154%；非 GAAP 经营利润率 44.7%，毛利率 72.4%。Q4 指引 $7.30–7.50 亿。Scorpio 成为最大产品线。后续观察点：第二家超大规模云厂是否放量 Scorpio X，以及毛利率是否守在约 72%。来源：11-19 首次覆盖 / 公司电话会。</p>
+    </div>
+    <div class="event">
+      <strong>2026-12-01 · 明天：CRDO FQ2 与 MRVL FQ3（均未公布）</strong>
+      <p>CRDO 电话会美东时间 17:00；MRVL 美东时间 16:30。本稿截稿于 2026-11-30，<strong>不把未发布的指引、订单或点评写入基本面结论</strong>。对排序的含义见上文“翻转触发条件”：若 CRDO 明显低于指引或下修 FY27，而 MRVL 兑现并稳住更远端街预，MRVL 升至 CRDO 之上的门槛会降低。</p>
+    </div>
+    <div class="event">
+      <strong>2027–2028 · 1.6T 与铜转光 / CPO 拐点</strong>
+      <p>行业报告判断：机架内铜缆（AEC、retimer）至少在 Rubin 一代仍将占主导；光互连更可能在 2028–29 年进入多机架 scale-up。CPO/NPO 芯片由约 $0.8 亿（2025）增至约 $45 亿（2030E）。已布局光学并购的一方：MRVL–Celestial AI、CRDO–DustPhotonics、ALAB–aiXscale。LITE 交易若在 2028 年上半年交割，会把 MRVL 的光学重量再抬一档——前提是监管过关。</p>
+    </div>
+    <div class="event">
+      <strong>2028 年上半年 · MRVL–LITE 目标交割窗口</strong>
+      <p>落在 12 个月目标价窗口之外，故官方 $221 不含交割后合并。监管路径（含中国）是主要不确定性：LITE FY26 中国收货收入 $2.848 亿，占 $30.14 亿的 9.4%（10-K）。联合新闻稿未点名 CFIUS 或中国市场监管机构，Semafor 与路透 Breakingviews 有讨论。本稿不编造交割概率。固定 4.5 倍换股意味着：若 MRVL 独立价值上升，对 LITE 的支付更贵、对现有股东更摊薄。</p>
+    </div>
+  </div>
+</section>
+
+<section id="moat">
+  <h2>护城河深度对比</h2>
+  <p>五轴打分均为 1–10，分数越高对股东越有利。第五轴“最大被替代风险”已经反向处理：10 分代表被替代风险低。这些是判断分，用来把文件夹里已经写过的结构差异说清楚，不是可回测的因子。</p>
+  <div style="overflow-x:auto">
+  <table class="moat">
+    <thead>
+      <tr>
+        <th>轴</th>
+        <th class="num">CRDO</th>
+        <th class="num">MRVL</th>
+        <th class="num">ALAB</th>
+        <th>依据</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>技术 / IP 壁垒</td>
+        <td class="s" style="color:#0E7A6B">8.0</td>
+        <td class="s" style="color:#2A4A7A">8.0</td>
+        <td class="s" style="color:#B86A22">8.0</td>
+        <td>三家都有真实的混合信号 / DSP 深度。CRDO 是 AEC 品类的开创者，并补上光学 DSP 与 DustPhotonics。MRVL 有定制芯片加光 DSP、Celestial AI，以及尚未交割的 LITE。ALAB 是目前唯一把 320 通道 scale-up 交换芯片做到量产的商用纯平台公司（11-19 报告）。</td>
+      </tr>
+      <tr>
+        <td>客户切换成本</td>
+        <td class="s" style="color:#0E7A6B">7.5</td>
+        <td class="s" style="color:#2A4A7A">8.0</td>
+        <td class="s" style="color:#B86A22">7.0</td>
+        <td>定制芯片（MRVL）一旦定点，迁移成本最高。电缆 / retimer / switch 一旦进入机架设计也有粘性，但可被第二供应商蚕食。CRDO 前四约 84%，ALAB 客户 A 已占 Q3 的 53%，粘性与集中度是同一枚硬币的两面；Amazon 权证把 ALAB 与客户绑定，也说明议价权在买方。</td>
+      </tr>
+      <tr>
+        <td>产业链卡位</td>
+        <td class="s" style="color:#0E7A6B">8.0</td>
+        <td class="s" style="color:#2A4A7A">8.0</td>
+        <td class="s" style="color:#B86A22">7.0</td>
+        <td>CRDO 卡在 AEC 龙头位置，光学已被管理层级为第二增长引擎。MRVL 卡位最宽（定制 + 互连 + 潜在光学规模），但宽度本身带来客户与监管摩擦。ALAB 卡在尚未定格局的 scale-up switch，这是最大的增量战场，也是与 Broadcom、Nvidia 封闭 fabric 正面对手的位置。</td>
+      </tr>
+      <tr>
+        <td>铜转光 / CPO 顺风度</td>
+        <td class="s" style="color:#0E7A6B">8.5</td>
+        <td class="s" style="color:#2A4A7A">8.0</td>
+        <td class="s" style="color:#B86A22">5.0</td>
+        <td>这是三家分差最大的一轴。行业报告把 2028 年后铜转光视为中期主线：CRDO（DustPhotonics，光学已贡献约一半增量）和 MRVL（Celestial AI，外加 LITE——若交割）走在顺风上；ALAB 当前最大产品线是铜的 Scorpio，虽然有 aiXscale / Aries 7，结构上仍偏逆风。MRVL 略低于 CRDO，是因为光学“重注”要到 2028 年上半年才可能落地。</td>
+      </tr>
+      <tr>
+        <td>最大被替代风险（越高越好）</td>
+        <td class="s" style="color:#0E7A6B">7.5</td>
+        <td class="s" style="color:#2A4A7A">5.5</td>
+        <td class="s" style="color:#B86A22">5.5</td>
+        <td>CRDO 的现实风险是 AEC 份额被 ALAB / MRVL 切走，但光学引擎降低了“只剩铜”的尾部。MRVL 要同时消化客户集中、固定换股的摊薄、监管，以及与大客户/生态的潜在冲突。ALAB 的熊市剧本在报告里写得很清楚：Scorpio X 丢掉第二家插座、AWS 引入第二供应商，Aries 被 Broadcom、Marvell、Montage、Parade 商品化，或被 NVLink / 封闭 fabric 替代。</td>
+      </tr>
+      <tr>
+        <td><strong>五轴平均（对照总分中的护城河 22%）</strong></td>
+        <td class="s" style="color:#0E7A6B"><strong>7.9</strong></td>
+        <td class="s" style="color:#2A4A7A"><strong>7.5</strong></td>
+        <td class="s" style="color:#B86A22"><strong>6.5</strong></td>
+        <td>CRDO 护城河综合分取 8.0（四舍五入后与评估逻辑一致，主要加分来自铜转光）。MRVL 7.5、ALAB 6.5，与总分表一致。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="sources" class="src">
+  <h2>资料来源与文件清单</h2>
+  <p>除另注外，本报告只使用：BecksW Mac 上 <code>股票研究</code> 文件夹中的研究资料（只读）、箱子上 2026-11-30 估值引擎输出，以及 2026-11-30 检索的公开市场数据（价格锁定为 2026-11-27 官方收盘）。<strong>没有对 Mac 写入、移动或删除任何文件。</strong> 行业文件夹中的价格历史只到 11 月中旬，已不用来代表 11-27 收盘。</p>
+
+  <details open>
+    <summary>箱子上的 2026-11-30 估值输出（官方目标价来源）</summary>
+    <ul>
+      <li><code>/workspace/research-bot/valuation-2026-11-30/CRDO_估值更新_2026-11-30.md</code></li>
+      <li><code>/workspace/research-bot/valuation-2026-11-30/MRVL_估值更新_2026-11-30.md</code></li>
+      <li><code>/workspace/research-bot/valuation-2026-11-30/models/engine_output.json</code> 与 <code>models/valuation_engine.py</code></li>
+      <li>Excel 模型及 LibreOffice 重算核对：<code>CRDO_Valuation_2026-11-30.xlsx</code>、<code>MRVL_Valuation_2026-11-30.xlsx</code> 及对应 <code>_recalc.xlsx</code></li>
+      <li>方法论副本：Claude Code <code>financial-analysis@claude-for-financial-services</code> v0.1.2 的 <code>dcf-model</code>、<code>comps-analysis</code> 技能。数字由箱子上的 Python + 公式驱动 Excel 生成，不是自由对话估算。</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Mac 研究文件夹（只读盘点；路径相对于 <code>/Users/beckywang/Documents/Claude/Projects/股票研究</code>）</summary>
+    <p class="note">完整目录结构以 2026-11-26 的文件夹快照为主。本轮只读复查时，CRDO 与 MRVL 公司文件夹内已出现 11-30 估值备忘与 Excel（<code>CRDO_估值更新_2026-11-30.md</code>、<code>CRDO_Valuation_2026-11-30.xlsx</code>，以及对应的 MRVL 文件）；这些文件不是本代理在本轮写入的。</p>
+    <p><strong>CRDO_Credo/</strong></p>
+    <ul>
+      <li>CRDO_OnePager_Investment_Summary_2026-07-27.html（正式一页纸，当时目标价 $160 / 现价 $264.56，已过时）</li>
+      <li>CRDO_财报点评_20260902.html（Q1 FY27 点评：前四大 84%、光学指引 &gt;$6 亿）</li>
+      <li>task1_company_research/CRDO_Research_Document_2026-07-08.md</li>
+      <li>task2_financial_model/CRDO_Financial_Model_2026-07-08.xlsx</li>
+      <li>task3_valuation/CRDO_Valuation_Analysis_2026-07-08.md、CRDO_估值修正版_2026-07-09.md</li>
+      <li>task4_charts/（图表包与 chart_index.txt）</li>
+      <li>task5_final_report/CRDO_Initiation_Report_EN_2026-07-08.docx、CRDO_Initiation_Report_ZH_2026-07-08.docx</li>
+    </ul>
+    <p><strong>MRVL_Marvell/</strong></p>
+    <ul>
+      <li>MRVL_Initiation_Report_2026-07-09_CN.docx / _EN.docx</li>
+      <li>Marvell_OnePager_Investment_Summary_2026-07-27.html</li>
+      <li>Task1_Research/MRVL_Research_Document_2026-07-09.md 及 _CN.md</li>
+      <li>Task2_Model/：2026-07-09、2026-10-04 v2、2026-10-07 v3 财务模型 xlsx</li>
+      <li>Task3_Valuation/：2026-07-09 中英文估值备忘；2026-10-04 v2、2026-10-07 v3 中文估值备忘（当时官方目标价 $294 / 现价 $287.01，已过时）</li>
+      <li>文件夹根目录另有一份 MRVL_Valuation_Analysis_2026-10-04_v2_CN.md 副本</li>
+    </ul>
+    <p><strong>ALAB_AsteraLabs/</strong></p>
+    <ul>
+      <li>AsteraLabs_Initiation_Report_2026-11-19_中文.docx / _EN.docx（正式首次覆盖，目标价 $210）</li>
+      <li>Task1_Research/AsteraLabs_Research_Document_2026-11-19.md</li>
+      <li>Task2_Model/AsteraLabs_Financial_Model_2026-11-19.xlsx、model_alab.py、model_alab.json</li>
+      <li>Task3_Valuation/AsteraLabs_Valuation_Analysis_2026-11-19.md 及配套 py/json、同业价格历史</li>
+      <li>Task5_Report/full_zh.md（100,929 字节，完整中文稿，本轮通读）、full_en.md、part1–3、front、assemble/build 脚本</li>
+    </ul>
+    <p><strong>行业_AI互连芯片/</strong></p>
+    <ul>
+      <li>AI互连芯片_行业报告_2026-11-19_中文.docx / AI_Connectivity_Sector_Report_2026-11-19_EN.docx</li>
+      <li>report/full_zh.md（90,817 字节，本轮使用）、full_en.md、part1–2、research/AI_Connectivity_Sector_Research_2026-11-19.md</li>
+      <li>data/：行业数据 xlsx/json 及含 CRDO/MRVL/ALAB 在内的价格历史（截至约 11 月中旬，已过时，不用作 11-27 收盘）</li>
+    </ul>
+    <p><strong>文件夹根目录相关文件</strong></p>
+    <ul>
+      <li>光互连产业链拆解报告_2026-10-02.html</li>
+      <li>AI供应链泡沫定位报告.html</li>
+      <li>2026_Sep_qinbafrank_tweets_光互连.docx</li>
+      <li>未发现独立的 LITE 公司文件夹</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>公开市场与情绪数据（2026-11-30 检索，价格锁定 2026-11-27）</summary>
+    <ul>
+      <li>Yahoo Finance 报价与关键统计：11-27 官方收盘价、市值、企业价值、52 周高点、50 日均线、机构/内部人持股、空头摘要。CRDO $115.57、市值 $217.2 亿；MRVL $140.54、市值 $1,264.5 亿；ALAB $206.84、市值 $361.5 亿、EV $347.7 亿（StockAnalysis EV 为 $348.2 亿）。无风险利率：^TNX 11-27 为 4.936%。</li>
+      <li>StockAnalysis：街预收入 / EPS、卖方目标价与评级家数、部分空头口径。ALAB 一致目标价 $338.87（25 位，区间 $225–$465）；预测页最近完整核对于 11-19，目标价于 11-30 再取。</li>
+      <li>BusinessQuant：三家及 SPY 的 1 个月 / 3 个月 / 6 个月 / 年初至今 / 近 1 年收益，价格截至 11-27；以及 Q3 2026 的 13F 机构持股占比与季环比。</li>
+      <li>空头：FINRA 结算日 2026-11-13。辅助来源 ChartExchange / Quantellect（MRVL 占流通股本 3.75%）、Signal8（CRDO 8,804,196 股、5.15%、1.03 天）、Lician（ALAB 6.8%、1.5 天）。Yahoo 对 MRVL 另印 4.36%，与其流通股本算术不符，已在表中注明。</li>
+      <li>交易与监管：2026-11-02 联合新闻稿与 8-K；路透报道的分手费；Semafor、路透 Breakingviews 对监管（含中国）的讨论。LITE 中国收货收入来自其 10-K。</li>
+      <li>同业 NTM P/E（11-27）：CRDO 13.94、MRVL 20.48、AVGO 16.16、ALAB 29.54、COHR 17.74、LITE 16.49（LITE 受交易影响，不进入中位数）。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>明确未做或数据缺口</summary>
+    <ul>
+      <li>ALAB 没有在 2026-11-30 重跑完整 DCF；只更新了现价、NTM 倍数与相对 $210 的空间。CY26/CY27 街预以 11-19 核过的预测页为准。</li>
+      <li>CRDO FQ2、MRVL FQ3 截至本稿截稿尚未发布，未写入任何“已公布”业绩。</li>
+      <li>未编造交割概率、未编造资金流向的日度主力净流入，也没有使用无法核验的“北向资金”或券商龙虎榜数据。</li>
+      <li>谷歌权证未按 11-27 现价重算（11-30 MRVL 备忘已披露）。</li>
+      <li>部分空头占流通股本、机构持股因分母与统计时点不同出现分歧，已并列引用，不合并成单一“官方”数字。</li>
+    </ul>
+  </details>
+</section>
+</div>
+<footer>
+  <div class="wrap">
+    可下载独立 HTML · 生成于 2026-11-30（新加坡时区，UTC+8）· 价格锚定 2026-11-27 官方收盘 · 仅供研究讨论，不构成投资建议。打开本文件无需外网或 CDN。
+  </div>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var links = nav ? [].slice.call(nav.querySelectorAll('a')) : [];
+  var sections = links.map(function(a){
+    var id = a.getAttribute('href');
+    return id ? document.querySelector(id) : null;
+  });
+  function currentId(){
+    var y = window.scrollY + 120;
+    var found = sections[0] && sections[0].id;
+    sections.forEach(function(s){
+      if(s && s.offsetTop <= y) found = s.id;
+    });
+    return found;
+  }
+  function highlight(){
+    var id = currentId();
+    links.forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  document.querySelectorAll('.tabs').forEach(function(group){
+    var buttons = [].slice.call(group.querySelectorAll('button[data-tab]'));
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        buttons.forEach(function(b){ b.classList.remove('on'); });
+        btn.classList.add('on');
+        buttons.forEach(function(b){
+          var pane = document.getElementById(b.getAttribute('data-tab'));
+          if(pane){
+            if(b === btn){ pane.classList.add('on'); pane.style.display = 'block'; }
+            else { pane.classList.remove('on'); pane.style.display = 'none'; }
+          }
+        });
+      });
+    });
+  });
+  document.querySelectorAll('.pane').forEach(function(p){
+    if(!p.classList.contains('on')) p.style.display = 'none';
+    else p.style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
