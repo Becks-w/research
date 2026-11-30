@@ -54,7 +54,14 @@ h3{font-size:17px;margin:22px 0 8px;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#EFE8DC;font-weight:700;font-size:12px}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:break-word}
+#sentiment table{table-layout:fixed;width:100%}
+#sentiment th:nth-child(1),#sentiment td:nth-child(1){width:15%}
+#sentiment th:nth-child(2),#sentiment td:nth-child(2){width:19%}
+#sentiment th:nth-child(3),#sentiment td:nth-child(3){width:22%}
+#sentiment th:nth-child(4),#sentiment td:nth-child(4){width:20%}
+#sentiment th:nth-child(5),#sentiment td:nth-child(5){width:24%}
+#sentiment td.num{text-align:left}
 tr:last-child td{border-bottom:none}
 tr.crdo-row td:first-child{box-shadow:inset 3px 0 0 var(--crdo)}
 tr.mrvl-row td:first-child{box-shadow:inset 3px 0 0 var(--mrvl)}
